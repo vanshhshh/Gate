@@ -9,7 +9,7 @@ import Transfer from "./pages/Transfer";
 import Activity from "./pages/Activity";
 import NotFound from "@/pages/not-found";
 import Login from "./pages/Login";
-import { useAppContext } from "./context/AppContext";
+import { useAppContext, AppProvider } from "./context/AppContext";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAppContext();
