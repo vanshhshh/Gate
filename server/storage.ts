@@ -199,71 +199,35 @@ export class MemStorage implements IStorage {
       rate: 3.67
     });
 
-    // Add exchange rates from all currencies to USD
-    this.createExchangeRate({
-      fromCurrency: "dINR",
-      toCurrency: "dUSD",
-      rate: 0.012175
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dEUR",
-      toCurrency: "dUSD",
-      rate: 1.09
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dGBP",
-      toCurrency: "dUSD",
-      rate: 1.27
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dJPY",
-      toCurrency: "dUSD",
-      rate: 0.0066
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dCNY",
-      toCurrency: "dUSD",
-      rate: 0.138
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dCAD",
-      toCurrency: "dUSD",
-      rate: 0.735
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dAUD",
-      toCurrency: "dUSD",
-      rate: 0.67
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dCHF",
-      toCurrency: "dUSD",
-      rate: 1.10
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dSGD",
-      toCurrency: "dUSD",
-      rate: 0.746
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dBRL",
-      toCurrency: "dUSD",
-      rate: 0.193
-    });
-    
-    this.createExchangeRate({
-      fromCurrency: "dAED",
-      toCurrency: "dUSD",
-      rate: 0.272
+    const currencies = ["dUSD", "dINR", "dEUR", "dGBP", "dJPY", "dCNY", "dCAD", "dAUD", "dCHF", "dSGD", "dBRL", "dAED"];
+    const baseRates = {
+      "dUSD": 1,
+      "dINR": 0.012175,
+      "dEUR": 1.09,
+      "dGBP": 1.27,
+      "dJPY": 0.0066,
+      "dCNY": 0.138,
+      "dCAD": 0.735,
+      "dAUD": 0.67,
+      "dCHF": 1.10,
+      "dSGD": 0.746,
+      "dBRL": 0.193,
+      "dAED": 0.27
+    };
+
+    // Create exchange rates between all currency pairs
+    currencies.forEach(fromCurrency => {
+      currencies.forEach(toCurrency => {
+        if (fromCurrency !== toCurrency) {
+          const rate = baseRates[fromCurrency] / baseRates[toCurrency];
+          this.createExchangeRate({
+            fromCurrency,
+            toCurrency,
+            rate
+          });
+        }
+      });
+    });2
     });
 
     // Add sample transactions
