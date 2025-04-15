@@ -202,17 +202,17 @@ export class MemStorage implements IStorage {
     const currencies = ["dUSD", "dINR", "dEUR", "dGBP", "dJPY", "dCNY", "dCAD", "dAUD", "dCHF", "dSGD", "dBRL", "dAED"];
     const baseRates = {
       "dUSD": 1,
-      "dINR": 0.012175,
-      "dEUR": 1.09,
-      "dGBP": 1.27,
-      "dJPY": 0.0066,
-      "dCNY": 0.138,
-      "dCAD": 0.735,
-      "dAUD": 0.67,
-      "dCHF": 1.10,
-      "dSGD": 0.746,
-      "dBRL": 0.193,
-      "dAED": 0.27
+      "dINR": 0.012,     // 83.33 INR = 1 USD
+      "dEUR": 1.07,      // 0.93 EUR = 1 USD
+      "dGBP": 1.25,      // 0.80 GBP = 1 USD
+      "dJPY": 0.0065,    // 154 JPY = 1 USD
+      "dCNY": 0.138,     // 7.24 CNY = 1 USD
+      "dCAD": 0.73,      // 1.37 CAD = 1 USD
+      "dAUD": 0.65,      // 1.54 AUD = 1 USD
+      "dCHF": 1.11,      // 0.90 CHF = 1 USD
+      "dSGD": 0.74,      // 1.35 SGD = 1 USD
+      "dBRL": 0.19,      // 5.26 BRL = 1 USD
+      "dAED": 0.27       // 3.67 AED = 1 USD
     };
 
     // Create exchange rates between all currency pairs
