@@ -227,7 +227,6 @@ export class MemStorage implements IStorage {
           });
         }
       });
-    });2
     });
 
     // Add sample transactions
