@@ -5,12 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useAppContext } from "../context/AppContext";
+import { useLocation } from "wouter";
 
 const Login: React.FC = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const { toast } = useToast();
   const { setIsAuthenticated } = useAppContext();
+  const [, setLocation] = useLocation();
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
