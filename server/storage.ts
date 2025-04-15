@@ -50,7 +50,7 @@ export class MemStorage implements IStorage {
     // Add default wallets
     this.createWallet({
       currency: "dUSD",
-      balance: 4285.75,
+      balance: 14285.75,
       name: "Digital US Dollar",
       symbol: "$"
     });
@@ -61,18 +61,209 @@ export class MemStorage implements IStorage {
       name: "Digital Indian Rupee",
       symbol: "₹"
     });
+    
+    this.createWallet({
+      currency: "dEUR",
+      balance: 7530.25,
+      name: "Digital Euro",
+      symbol: "€"
+    });
+    
+    this.createWallet({
+      currency: "dGBP",
+      balance: 6245.80,
+      name: "Digital British Pound",
+      symbol: "£"
+    });
+    
+    this.createWallet({
+      currency: "dJPY",
+      balance: 542168.35,
+      name: "Digital Japanese Yen",
+      symbol: "¥"
+    });
+    
+    this.createWallet({
+      currency: "dCNY",
+      balance: 32580.50,
+      name: "Digital Chinese Yuan",
+      symbol: "¥"
+    });
+    
+    this.createWallet({
+      currency: "dCAD",
+      balance: 9875.45,
+      name: "Digital Canadian Dollar",
+      symbol: "C$"
+    });
+    
+    this.createWallet({
+      currency: "dAUD",
+      balance: 10325.70,
+      name: "Digital Australian Dollar",
+      symbol: "A$"
+    });
+    
+    this.createWallet({
+      currency: "dCHF",
+      balance: 8420.15,
+      name: "Digital Swiss Franc",
+      symbol: "Fr"
+    });
+    
+    this.createWallet({
+      currency: "dSGD",
+      balance: 12560.90,
+      name: "Digital Singapore Dollar",
+      symbol: "S$"
+    });
+    
+    this.createWallet({
+      currency: "dBRL",
+      balance: 23460.55,
+      name: "Digital Brazilian Real",
+      symbol: "R$"
+    });
+    
+    this.createWallet({
+      currency: "dAED",
+      balance: 18425.30,
+      name: "Digital UAE Dirham",
+      symbol: "د.إ"
+    });
 
-    // Add default exchange rates
+    // Add exchange rates for USD to all currencies
     this.createExchangeRate({
       fromCurrency: "dUSD",
       toCurrency: "dINR",
       rate: 82.14
     });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dEUR",
+      rate: 0.92
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dGBP",
+      rate: 0.79
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dJPY",
+      rate: 151.63
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dCNY",
+      rate: 7.23
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dCAD",
+      rate: 1.36
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dAUD",
+      rate: 1.49
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dCHF",
+      rate: 0.91
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dSGD",
+      rate: 1.34
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dBRL",
+      rate: 5.17
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dUSD",
+      toCurrency: "dAED",
+      rate: 3.67
+    });
 
+    // Add exchange rates from all currencies to USD
     this.createExchangeRate({
       fromCurrency: "dINR",
       toCurrency: "dUSD",
       rate: 0.012175
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dEUR",
+      toCurrency: "dUSD",
+      rate: 1.09
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dGBP",
+      toCurrency: "dUSD",
+      rate: 1.27
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dJPY",
+      toCurrency: "dUSD",
+      rate: 0.0066
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dCNY",
+      toCurrency: "dUSD",
+      rate: 0.138
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dCAD",
+      toCurrency: "dUSD",
+      rate: 0.735
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dAUD",
+      toCurrency: "dUSD",
+      rate: 0.67
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dCHF",
+      toCurrency: "dUSD",
+      rate: 1.10
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dSGD",
+      toCurrency: "dUSD",
+      rate: 0.746
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dBRL",
+      toCurrency: "dUSD",
+      rate: 0.193
+    });
+    
+    this.createExchangeRate({
+      fromCurrency: "dAED",
+      toCurrency: "dUSD",
+      rate: 0.272
     });
 
     // Add sample transactions
@@ -154,7 +345,14 @@ export class MemStorage implements IStorage {
 
   async createWallet(wallet: InsertWallet): Promise<Wallet> {
     const id = this.walletId++;
-    const newWallet: Wallet = { id, ...wallet };
+    // Ensure all required properties are set
+    const newWallet: Wallet = { 
+      id, 
+      currency: wallet.currency,
+      name: wallet.name,
+      symbol: wallet.symbol,
+      balance: wallet.balance ?? 0  // Default to 0 if balance is undefined
+    };
     this.wallets.set(id, newWallet);
     return newWallet;
   }
@@ -181,10 +379,19 @@ export class MemStorage implements IStorage {
 
   async createTransaction(transaction: InsertTransaction): Promise<Transaction> {
     const id = this.transactionId++;
+    // Ensure all required properties are set
     const newTransaction: Transaction = { 
       id, 
       date: new Date(),
-      ...transaction 
+      type: transaction.type,
+      status: transaction.status || "completed",
+      description: transaction.description,
+      fromCurrency: transaction.fromCurrency || null,
+      toCurrency: transaction.toCurrency,
+      amount: transaction.amount,
+      convertedAmount: transaction.convertedAmount || null,
+      recipient: transaction.recipient || null,
+      note: transaction.note || null
     };
     this.transactions.set(id, newTransaction);
     return newTransaction;

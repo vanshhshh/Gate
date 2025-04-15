@@ -1,8 +1,8 @@
 import React from "react";
-import ComingSoonDialog from "./ComingSoonDialog";
+import AvailableCurrenciesDialog from "./AvailableCurrenciesDialog";
 
 const AddCurrencyCard: React.FC = () => {
-  return <ComingSoonDialog />;
+  return <AvailableCurrenciesDialog />;
 };
 
 export default AddCurrencyCard;

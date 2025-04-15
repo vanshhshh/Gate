@@ -11,11 +11,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "lucide-react";
 
-interface ComingSoonDialogProps {
+interface AvailableCurrenciesDialogProps {
   triggerComponent?: React.ReactNode;
 }
 
-const ComingSoonDialog: React.FC<ComingSoonDialogProps> = ({ triggerComponent }) => {
+const AvailableCurrenciesDialog: React.FC<AvailableCurrenciesDialogProps> = ({ triggerComponent }) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -25,35 +25,72 @@ const ComingSoonDialog: React.FC<ComingSoonDialogProps> = ({ triggerComponent })
               <PlusIcon className="h-6 w-6 text-primary" />
             </div>
             <p className="text-gray-600 font-medium">Add New Currency</p>
-            <p className="text-sm text-gray-500 mt-1 text-center">Support for more CBDCs coming soon</p>
+            <p className="text-sm text-gray-500 mt-1 text-center">12 digital currencies available</p>
           </div>
         )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>More Currencies Coming Soon</DialogTitle>
+          <DialogTitle>Available Digital Currencies</DialogTitle>
           <DialogDescription>
-            GATE is expanding to support additional Central Bank Digital Currencies in the near future.
+            GATE supports a wide range of Central Bank Digital Currencies (CBDCs) from around the world.
           </DialogDescription>
         </DialogHeader>
         <div className="py-4">
-          <h4 className="text-sm font-medium mb-2">Planned additions include:</h4>
-          <ul className="list-disc pl-5 space-y-1">
-            <li className="text-sm">Digital Euro (dEUR)</li>
-            <li className="text-sm">Digital Yuan (dCNY)</li>
-            <li className="text-sm">Digital Pound (dGBP)</li>
-            <li className="text-sm">Digital Yen (dJPY)</li>
-          </ul>
+          <h4 className="text-sm font-medium mb-2">Major Currencies:</h4>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="p-2 border rounded">
+              <span className="font-medium">dUSD</span> - US Dollar
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dEUR</span> - Euro
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dGBP</span> - British Pound
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dJPY</span> - Japanese Yen
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dCNY</span> - Chinese Yuan
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dINR</span> - Indian Rupee
+            </div>
+          </div>
+          
+          <h4 className="text-sm font-medium mt-4 mb-2">Other Currencies:</h4>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="p-2 border rounded">
+              <span className="font-medium">dCAD</span> - Canadian Dollar
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dAUD</span> - Australian Dollar
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dCHF</span> - Swiss Franc
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dSGD</span> - Singapore Dollar
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dBRL</span> - Brazilian Real
+            </div>
+            <div className="p-2 border rounded">
+              <span className="font-medium">dAED</span> - UAE Dirham
+            </div>
+          </div>
+          
           <p className="mt-4 text-sm text-gray-500">
-            Our team is working with central banks around the world to bring you a truly global digital currency experience.
+            All currencies are fully supported with real-time exchange rates for cross-border transfers.
           </p>
         </div>
         <DialogFooter>
-          <Button className="w-full sm:w-auto">Stay Updated</Button>
+          <Button className="w-full sm:w-auto">Create New Wallet</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   );
 };
 
-export default ComingSoonDialog;
+export default AvailableCurrenciesDialog;
