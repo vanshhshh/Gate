@@ -1,5 +1,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
+import HelpDialog from "./HelpDialog";
+import SettingsDialog from "./SettingsDialog";
 
 const Header: React.FC = () => {
   return (
@@ -11,12 +13,16 @@ const Header: React.FC = () => {
         <h1 className="text-2xl font-semibold">GATE</h1>
       </div>
       <div className="flex space-x-3">
-        <Button variant="outline" className="text-primary border-primary hover:bg-blue-50">
-          Help
-        </Button>
-        <Button className="bg-primary hover:bg-blue-700">
-          Settings
-        </Button>
+        <HelpDialog>
+          <Button variant="outline" className="text-primary border-primary hover:bg-blue-50">
+            Help
+          </Button>
+        </HelpDialog>
+        <SettingsDialog>
+          <Button className="bg-primary hover:bg-blue-700">
+            Settings
+          </Button>
+        </SettingsDialog>
       </div>
     </header>
   );
