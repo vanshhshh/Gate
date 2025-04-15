@@ -26,7 +26,34 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AppProvider>
-        <Router />
+        <Router>
+          {({ location }) => {
+            const { isAuthenticated } = useAppContext();
+            
+            if (!isAuthenticated && location !== "/login") {
+              return <Navigate to="/login" />;
+            }
+            
+            if (isAuthenticated && location === "/login") {
+              return <Navigate to="/" />;
+            }
+            
+            if (location === "/login") {
+              return <Login />;
+            }
+            
+            return (
+              <Layout>
+                <Routes>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/transfer" element={<Transfer />} />
+                  <Route path="/activity" element={<Activity />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Layout>
+            );
+          }}
+        </Router>
         <Toaster />
       </AppProvider>
     </QueryClientProvider>

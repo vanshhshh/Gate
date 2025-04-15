@@ -12,6 +12,8 @@ interface AppContextType {
   getExchangeRate: (from: string, to: string) => Promise<number | null>;
   createTransaction: (transactionData: any) => Promise<Transaction | null>;
   refreshData: () => Promise<void>;
+  isAuthenticated: boolean;
+  setIsAuthenticated: (isAuthenticated: boolean) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -21,6 +23,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [isAuthenticated, setIsAuthenticated] = useState(false); // Added authentication state
   const { toast } = useToast();
 
   const fetchWallets = async (): Promise<Wallet[]> => {
@@ -62,7 +65,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         fetchWallets(),
         fetchTransactions(),
       ]);
-      
+
       setWallets(walletsData);
       setTransactions(transactionsData);
     } catch (error) {
@@ -117,6 +120,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     wallets,
     transactions,
     isLoading,
+    setIsLoading,
+    isAuthenticated,  // Added authentication state to context
+    setIsAuthenticated, // Added authentication state to context
     activeTab,
     setActiveTab,
     getExchangeRate,
