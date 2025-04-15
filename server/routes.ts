@@ -63,6 +63,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to get exchange rate" });
     }
   });
+  
+  // Get all exchange rates
+  app.get("/api/exchange-rates/all", async (req, res) => {
+    try {
+      const rates = await storage.getExchangeRates();
+      res.json(rates);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get exchange rates" });
+    }
+  });
 
   // Create a new transaction (for transfers)
   app.post("/api/transactions", async (req, res) => {

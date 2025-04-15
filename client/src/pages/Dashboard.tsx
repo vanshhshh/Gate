@@ -3,6 +3,7 @@ import { useAppContext } from "../context/AppContext";
 import WalletCard from "../components/WalletCard";
 import AddCurrencyCard from "../components/AddCurrencyCard";
 import TransactionItem from "../components/TransactionItem";
+import LiveExchangeRates from "../components/LiveExchangeRates";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
@@ -25,6 +26,12 @@ const Dashboard: React.FC = () => {
           ))}
           <AddCurrencyCard />
         </div>
+      </div>
+      
+      {/* Live Exchange Rates Section */}
+      <div className="mb-8">
+        <h2 className="text-xl font-semibold mb-6">Live Exchange Rates</h2>
+        <LiveExchangeRates />
       </div>
       
       {/* Recent Activity Section */}
