@@ -20,12 +20,12 @@ const Dashboard: React.FC = () => {
       {/* Wallets Section */}
       <div className="mb-8">
         <h2 className="text-xl font-semibold mb-6">Your Wallets</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {wallets.map(wallet => (
-            <WalletCard key={wallet.id} wallet={wallet} />
-          ))}
+        <div className="max-w-2xl">
+        <WalletCard />
+        <div className="mt-4">
           <AddCurrencyCard />
         </div>
+      </div>
       </div>
       
       {/* Live Exchange Rates Section */}
