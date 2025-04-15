@@ -6,7 +6,9 @@ import { useLocation } from "wouter";
 import { formatCurrency } from "../utils/formatters";
 import { useAppContext } from "../context/AppContext";
 import AddFundsDialog from "./AddFundsDialog";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import type { Wallet } from "@shared/schema";
 
 const WalletCard: React.FC = () => {
@@ -26,9 +28,11 @@ const WalletCard: React.FC = () => {
 
   return (
     <Card className="bg-white shadow-card overflow-hidden">
-      <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardContent className="p-6">
-          <CollapsibleTrigger className="w-full">
+          <button 
+            onClick={() => setIsOpen(!isOpen)} 
+            className="w-full text-left"
+          >
             <div className="flex justify-between items-start mb-3">
               <div>
                 <p className="text-sm text-gray-500 mb-1">Total Balance (USD)</p>
@@ -40,9 +44,12 @@ const WalletCard: React.FC = () => {
                 <span className="text-primary font-semibold text-xs">ALL</span>
               </div>
             </div>
-          </CollapsibleTrigger>
+          <div className="flex items-center">
+              {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            </div>
+          </button>
 
-          <CollapsibleContent>
+          {isOpen && (
             <div className="mt-4 space-y-3 divide-y">
               {wallets.map(wallet => (
                 <div key={wallet.id} className="pt-3 first:pt-0">
@@ -61,7 +68,7 @@ const WalletCard: React.FC = () => {
                 </div>
               ))}
             </div>
-          </CollapsibleContent>
+          )}
 
           <div className="flex space-x-3 mt-6">
             <Button 
