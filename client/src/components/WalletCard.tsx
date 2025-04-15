@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import { formatCurrency } from "../utils/formatters";
 import { useAppContext } from "../context/AppContext";
+import AddFundsDialog from "./AddFundsDialog";
 import type { Wallet } from "@shared/schema";
 
 interface WalletCardProps {
@@ -35,12 +36,10 @@ const WalletCard: React.FC<WalletCardProps> = ({ wallet }) => {
           </div>
         </div>
         <div className="flex space-x-3 mt-6">
-          <Button 
-            variant="outline" 
-            className="flex-1 px-3 py-2 text-primary text-sm font-medium bg-[#EBF5FF] hover:bg-blue-100 border-none"
-          >
-            Add Funds
-          </Button>
+          <AddFundsDialog 
+            wallet={wallet}
+            triggerClassName="flex-1 px-3 py-2 text-primary text-sm font-medium bg-[#EBF5FF] hover:bg-blue-100 border-none"
+          />
           <Button 
             className="flex-1 px-3 py-2 text-white text-sm font-medium bg-primary hover:bg-blue-700"
             onClick={handleTransferClick}
