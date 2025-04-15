@@ -6,8 +6,6 @@ import { useLocation } from "wouter";
 import { formatCurrency } from "../utils/formatters";
 import { useAppContext } from "../context/AppContext";
 import AddFundsDialog from "./AddFundsDialog";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { Wallet } from "@shared/schema";
 
