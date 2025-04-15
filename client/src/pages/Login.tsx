@@ -20,6 +20,7 @@ const Login: React.FC = () => {
         title: "Success",
         description: "Successfully logged in",
       });
+      setLocation("/");
     } else {
       toast({
         title: "Error",
