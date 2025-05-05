@@ -60,8 +60,7 @@ const LiveExchangeRates: React.FC = () => {
 
   // Filter for USD to other currencies only (to avoid showing too many rates)
   const filteredRates = rates.filter(rate => 
-    rate.fromCurrency === "dUSD" && 
-    rate.toCurrency !== "dUSD"
+    rate.fromCurrency !== rate.toCurrency
   );
 
   // Create an array of currencies for the top row

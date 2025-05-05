@@ -9,10 +9,19 @@ import {
 } from "../utils/formatters";
 import type { Transaction } from "@shared/schema";
 
+function formatCurrency(amount: number, currency: string): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+  }).format(amount);
+}
+
+
 interface TransactionItemProps {
   transaction: Transaction;
   showDate?: boolean;
 }
+
 
 const TransactionItem: React.FC<TransactionItemProps> = ({ 
   transaction, 
@@ -36,7 +45,6 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
         return <PlusIcon className="h-5 w-5 text-gray-500" />;
     }
   };
-
   const getAmountDisplay = () => {
     if (transaction.type === 'exchange' && transaction.convertedAmount) {
       const sourceCurrency = transaction.fromCurrency || '';
